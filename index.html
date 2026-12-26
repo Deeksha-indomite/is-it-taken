@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Is It Taken? · GitHub issue checker</title>
+  <meta name="description" content="Check a public GitHub issue for assignees, open pull requests and recent signs of interest before you start work.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="rush.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16Q2 16 2 13V5q0-3 3-3h8q3 0 3 3"/></symbol>
+  <symbol id="pr" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M6 8v8m12 0V9q0-4-4-4h-2m3-3-3 3 3 3"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M6 3h12q3 0 3 3v9q0 3-3 3h-8l-5 4v-4q-2 0-2-3V6q0-3 3-3Z"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21q0-7 8-7t8 7"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 1 9"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4M7 11l-2 2a4.2 4.2 0 1 0 6 6l2-2m-2-10 2-2a4.2 4.2 0 1 1 6 6l-2 2"/></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><path d="M12 9v4m0 3.5v.1M10 4q2-3 4 0l8 14q1 3-2 3H4q-3 0-2-3Z"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-11"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-5-7 5Z"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="sheet" viewBox="0 0 24 24"><path d="M14 2H6q-2 0-2 2v16q0 2 2 2h12q2 0 2-2V8zm0 0v6h6M8 12h8m-8 4h5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v4q0 8-6 8T6 7ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-4 1h8"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="11" fill="#ffc852" stroke="currentColor" stroke-width="2.6"/><circle cx="18" cy="18" r="9" fill="#fff" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="18" r="3" fill="currentColor"/><path d="m25 25 6 6" stroke="currentColor" stroke-linecap="round" stroke-width="4"/></svg>
+      Is It Taken?
+    </div>
+    <nav aria-label="Workspace">
+      <button id="single" aria-pressed="true"><svg class="icon"><use href="#search"/></svg>Issue check</button>
+      <button id="multi" aria-pressed="false"><svg class="icon"><use href="#compass"/></svg>Repo scout</button>
+      <button id="saved" aria-pressed="false"><svg class="icon"><use href="#bookmark"/></svg>Saved <span id="total" class="count">0</span></button>
+    </nav>
+    <div class="rewardLinks">
+      <button id="collection" class="plain"><svg class="icon"><use href="#trophy"/></svg>Badges <span id="badgeCount">0/12</span></button>
+    <button id="explain" aria-label="How it works" title="How it works" class="plain"><svg class="icon"><use href="#info"/></svg><span>How it works</span></button></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="intro">
+      <h1><span id="lead">Check before you </span><span id="end"><span id="word">code.</span><svg viewBox="0 0 150 15" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11Q72-2 146 9" stroke="#ffaf35" stroke-width="7" stroke-linecap="round" fill="none"/></svg></span></h1>
+      <p id="subtitle">Check for existing fixes and see where pull requests overlap.</p>
+      <form id="checker">
+        <svg class="icon"><use href="#link"/></svg>
+        <input id="issue" aria-label="Public GitHub issue link or owner/repo#number" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a GitHub issue link">
+        <button class="primary" id="run" type="submit"><svg class="icon"><use href="#search"/></svg><span>Check issue</span></button>
+      </form>
+      <div class="under">
+        <label id="filter" hidden>Label <select id="label"><option value="good first issue">good first issue</option><option value="help wanted">help wanted</option><option value="">Any label</option></select></label>
+        <button id="reload" class="plain"><svg class="icon"><use href="#back"/></svg>Load example</button>
+        <span id="privacy">Public issues only · No sign-in</span>
+      </div>
+    </div>
+    <img src="detective.svg" class="penguin" alt="" width="360" height="262">
+  </section>
+  <section class="expedition" id="rushBanner" aria-label="Case Rush">
+    <div class="insignia" aria-hidden="true"></div>
+    <div class="dailyText"><div><h2>Case Rush</h2><span id="dailyTag">Daily challenge</span></div>
+      <p id="dailyLine">Solve 3 GitHub cases in 60 seconds.</p>
+    </div>
+    <button id="openRush" class="sun"><svg class="icon"><use href="#play"/></svg><span>Play now</span></button>
+  </section>
+  <div id="processing" role="status" hidden><span id="progress"></span><button id="stop">Cancel</button></div>
+  <div id="error" role="alert" hidden></div>
+  <p id="live" role="status" class="sr"></p>
+  <section id="board" class="panel" hidden aria-label="Repository results">
+    <div class="boardBar">
+      <div><h2 id="repoName"></h2><p id="scanInfo"></p></div>
+      <div class="switch" role="group" aria-label="Sort by goal"><button id="code" aria-pressed="true">Start a fix</button><button id="test" aria-pressed="false">Test a PR</button></div>
+    </div>
+    <p id="orderNote"></p>
+    <div id="candidates"></div>
+    <div class="bottom"><p>Up to 5 unassigned issues from 50 recent results.</p><a id="allIssues" target="_blank" rel="noopener">Browse on GitHub <svg class="icon"><use href="#out"/></svg></a></div>
+  </section>
+  <section id="watchlist" class="panel" hidden aria-label="Saved issues">
+    <div class="boardBar"><div><h2>Saved issues</h2><p id="storage"></p></div><button class="smallBtn" id="explore">Scout a repo <svg class="icon"><use href="#arrow"/></svg></button></div>
+    <div id="pins"></div>
+  </section>
+  <article id="report" aria-label="Issue report" hidden>
+    <div class="summary">
+      <div class="meta"><a id="source" target="_blank" rel="noopener"></a><div class="actions"><span id="date"></span><button id="pin" class="smallBtn"><svg class="icon"><use href="#bookmark"/></svg><span>Save</span></button></div></div>
+      <p id="difference" hidden></p>
+      <div class="titleRow"><h2 id="title"></h2><div id="labels"></div></div>
+      <div id="recommendation">
+        <div class="stamp" id="statusIcon"></div>
+        <div><h3 id="advice"></h3><p id="reason"></p></div>
+        <button id="plan" class="dark"><span>Build test plan</span><svg class="icon"><use href="#arrow"/></svg></button>
+      </div>
+      <p id="warning" hidden></p>
+    </div>
+    <div id="details">
+      <div class="tools"><div id="tabs" role="group" aria-label="Show evidence"></div>
+        <button id="copySummary" class="plain"><svg class="icon"><use href="#copy"/></svg><span>Copy summary</span></button>
+      </div>
+      <section id="fileMap" aria-label="File overlap" hidden>
+        <div class="mapBar"><div><h3 id="mapName"></h3><p id="mapNote"></p></div>
+          <button id="choose" class="smallBtn">Select PRs</button></div>
+        <div id="matrix"></div>
+        <div id="mapLoad" hidden><button id="compare" class="dark">Compare files</button></div>
+        <p role="status" id="mapStatus"></p>
+        <button id="moreFiles" hidden></button>
+      </section>
+      <div id="evidence"></div>
+      <button id="expand" hidden></button>
+    </div>
+    <div class="bottom"><p id="scope"></p><a id="next" rel="noopener" target="_blank">Find another issue <svg class="icon"><use href="#out"/></svg></a></div>
+  </article>
+</main>
+<footer class="wrap"><span>Built with Codex for SWoC</span><span>Data from the GitHub REST API</span></footer>
+<dialog id="arcade" class="adventure" aria-label="Case Rush">
+  <button class="exit" id="closeRush" aria-label="Close Case Rush">×</button>
+  <section id="stage"></section>
+</dialog>
+<dialog id="cabinet" class="adventure" aria-labelledby="collectionTitle">
+  <form method="dialog"><button class="exit" aria-label="Close badges">×</button></form>
+  <div class="collectionHero">
+    <p class="eyebrow" id="levelName"></p>
+    <h2 id="collectionTitle">Your badges</h2>
+    <div id="xpLabel"></div><div class="levelTrack"><span id="xpFill"></span></div>
+  </div>
+  <div class="locker">
+    <div class="statLine" id="stats"></div>
+    <div id="shelf"></div>
+    <p class="footnote" id="rewardInfo"></p>
+    <button class="dark" id="fromShelf">Play Case Rush <svg class="icon"><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
+<div id="unlock" role="status" aria-live="polite" hidden></div>
+<dialog id="pick" aria-labelledby="pickTitle">
+  <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+  <h2 id="pickTitle">Choose PRs to compare</h2>
+  <p id="pickNote"></p><div id="choices"></div>
+  <div class="dialogBottom"><span id="selected"></span><button class="dark" id="apply">Show file map</button></div>
+</dialog>
+<dialog id="planner" aria-labelledby="planTitle">
+  <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+  <p class="kicker" id="planSource"></p><h2 id="planTitle">Your test plan</h2>
+  <p class="planIssue" id="planIssue"></p>
+  <div id="targets"><p id="planWhy"></p>
+    <div class="pair"><label>First PR<select id="targetA"></select></label><label>Compare with<select id="targetB"></select></label></div>
+    <div id="paths"></div>
+  </div>
+  <div class="planProgress"><h3>Checklist</h3><span id="done"></span></div>
+  <progress id="progressBar" max="4" value="0"></progress>
+  <div id="steps"></div>
+  <label class="notes">Your observations<textarea id="notes" rows="3" maxlength="5000" placeholder="What did you try? What happened on each version?"></textarea></label>
+  <p class="muted">Kept in this tab until reload. Download to keep your work.</p>
+  <div class="dialogBottom"><button id="copyPlan" class="plain"><svg class="icon"><use href="#copy"/></svg><span>Copy plan</span></button><button id="downloadPlan" class="dark"><svg class="icon"><use href="#download"/></svg>Download .md</button></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+  <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+  <h2 id="helpTitle">How it works</h2>
+  <p>Enter a public GitHub issue link or <code>owner/repo#123</code>. The check runs in your browser. It sends a read-only request to GitHub and never posts anything.</p>
+  <h3>What gets checked?</h3>
+  <p>Current assignees and up to 300 timeline events. Only distinct open pull requests in the same repository count. A “Fix keyword” means the description contains wording such as “Fixes #123”. A reference alone doesn’t prove a PR solves the issue.</p>
+  <p>Recent interest counts people whose comments match common English phrases such as “Can I work on this?” in the last 30 days. This is a clue, never an assignment.</p>
+  <h3>How does the map work?</h3>
+  <p>Choose up to five PRs. A colored cell links to a PR that changed that path. Each letter groups PRs connected through shared paths. Overlap alone can’t establish a conflict or duplicate fix. The map checks the first 100 files of each selected PR.</p>
+  <h3>Where can I help?</h3>
+  <p>Repo scout checks up to five recently updated, unlocked, unassigned issues. Switch goals to put quieter threads or existing PRs first. Build a checklist from the report, record your observations and export Markdown.</p>
+  <p>Saved issues keep a snapshot in this browser. Recheck manually to see changes. There’s no background monitoring.</p>
+  <h3>Case Rush and badges</h3>
+  <p>Play three rounds from a dated Excalidraw snapshot. The 60-second timer pauses between questions. Practice has no timer. Correct answers score 100 points with 25 extra per consecutive hit after the first. A perfect timed run adds one point per whole second left.</p>
+  <p>Earn 10 XP per new case solved and 20 XP per badge. Solve a case or complete an activity from the field badges each day to grow your streak. Skipping a day resets only the streak. All rewards are local to this browser.</p>
+  <h3>What could be missed?</h3>
+  <p>Unlinked work, forks, private discussions, other languages and older comments. Check the thread and the project’s contribution guide before coding. GitHub limits anonymous requests.</p>
+  <p>Load the saved example to explore offline. Choose <strong>Check issue</strong> to refresh it from GitHub.</p>
+</dialog>
+<script src="check.js"></script>
+<script src="example.js"></script>
+<script src="plans.js"></script>
+<script src="rewards.js"></script>
+<script src="medals.js"></script>
+<script src="rush.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

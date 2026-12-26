@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 156" fill="none">
+  <defs>
+    <linearGradient id="sky" x2=".65" y2=".85">
+      <stop stop-color="#142d4a"/><stop offset=".65" stop-color="#254c75"/><stop offset="1" stop-color="#51a8b4"/>
+    </linearGradient>
+    <linearGradient id="veil" x2="1" y2="0"><stop stop-color="white" stop-opacity="0"/><stop offset=".27" stop-color="white"/><stop offset=".9" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity=".6"/></linearGradient>
+    <mask id="fade"><rect width="640" height="156" fill="url(#veil)"/></mask>
+    <linearGradient id="light" x2="0" y2="1"><stop stop-color="#72eaca" stop-opacity="0"/><stop offset="1" stop-color="#72eaca" stop-opacity=".5"/></linearGradient>
+    <path id="pine" d="M-2 0V-7h-12l8-12h-5l8-14h-4l7-14 7 14H3l8 14H6l8 12H2v7Z"/>
+    <path id="star" d="M0-8Q1-1 7 0 1 1 0 8-1 1-7 0-1-1 0-8Z" fill="#fff1b6"/>
+    <g id="ridge"><use href="#pine" x="8"/><use href="#pine" x="42" transform="scale(.8)"/><use href="#pine" x="55"/><use href="#pine" x="90" transform="scale(.85)"/><use href="#pine" x="131" transform="scale(.7)"/></g>
+  </defs>
+  <g mask="url(#fade)">
+    <rect width="640" height="156" fill="url(#sky)"/>
+    <path d="M0 0h640v24C419-21 406 105 272 78S133 40 0 123Z" fill="url(#light)"/>
+    <path d="M0 0h565C421 11 414 80 276 65S100 85 0 115Z" fill="url(#light)"/>
+    <g fill="#eaf9ff">
+      <circle cx="105" cy="54" r="2"/><circle cx="169" cy="17" r="1.8"/><circle cx="443" cy="30" r="1.8"/><circle cx="212" cy="58" r="1.2"/><circle cx="291" cy="22" r="2"/><circle cx="256" cy="40" r="1.3"/><circle cx="475" cy="66" r="1.6"/><circle cx="536" cy="21" r="1.2"/><circle cx="574" cy="42" r="1.2"/><circle cx="382" cy="41" r="1.8"/><circle cx="399" cy="18" r="1.2"/><circle cx="136" cy="79" r="2"/>
+      <use href="#star" x="159" y="47"/><use href="#star" x="228" y="16"/><use href="#star" x="324" y="48"/><use href="#star" x="414" y="52"/><use href="#star" x="506" y="49"/>
+    </g>
+    <circle cx="457" cy="39" r="24" fill="#fff2bf" opacity=".12"/><circle cx="457" cy="39" r="15" fill="#fff2bf"/>
+    <path fill="#39789c" d="m10 142 149-61 39 18 57-39 52 46 97-36 31 10 63-32 142 66v42H10Z"/>
+    <path d="M54 156 214 70l47 25 95-57 93 65 83-48 108 74v27Z" fill="#478bbc"/>
+    <path d="M156 103l58-33 47 25-42-11-9 10-6-6Zm279 9 97-57 57 39-56-21-9 13-10-4-26 15 6-10Z" fill="#b0e5f9"/>
+    <path d="M356 38 182 156h344Z" fill="#70bee8"/>
+    <path d="M356 38 330 156h196Z" fill="#336694"/>
+    <path d="M263 101 356 38l99 69-75-33 11 19-35-23-15 27 2-22-30 20 4-14Z" fill="#f5fcff"/>
+    <path d="m356 38 99 69-75-33 11 19-35-23-15 27Z" fill="#d6ecfd"/>
+    <path d="M356 39V6" stroke="#152539" stroke-width="3"/>
+    <path d="M357 6q18 7 33 4l-8 8 8 8q-19 3-33-3Z" fill="#ff9652" stroke="#152539" stroke-width="2"/>
+    <path d="M115 156q60-58 180-27 85 14 134-18 80-31 211 10v35Z" fill="#214968"/>
+    <g fill="#14304d"><use href="#ridge" transform="translate(60 141)"/><use href="#ridge" transform="translate(146 152) scale(.8)"/><use href="#ridge" transform="translate(393 159) scale(.9)"/><use href="#ridge" transform="translate(490 132) scale(1.2)"/><use href="#ridge" transform="translate(575 148) scale(1.4)"/></g>
+    <path d="M0 156v-19q114-35 232 4t243-9q100-30 165-7v31Z" fill="#102941"/>
+    <path d="M106 155q116-55 159-41t65-1q23-15 22-39" stroke="#ffd270" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="4 7"/>
+    <circle cx="352" cy="74" r="5" stroke="#ffce6e" fill="#17344f" stroke-width="3"/>
+  </g>
+</svg>
